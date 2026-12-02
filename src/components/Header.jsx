@@ -1,18 +1,19 @@
 import React from 'react';
 import { Menu, Calendar, RotateCcw, Building2, User } from 'lucide-react';
 
-export default function Header({ 
-  activeTab, 
-  setMobileOpen, 
-  settings, 
-  onResetDemo, 
-  isResetting 
+export default function Header({
+  activeTab,
+  setMobileOpen,
+  settings,
+  onResetDemo,
+  isResetting
 }) {
   const getTabTitle = () => {
-    switch(activeTab) {
+    switch (activeTab) {
       case 'dashboard': return 'Dashboard Overview';
       case 'members': return 'Hostel Member Management';
       case 'attendance': return 'Daily Attendance & Refunds';
+      case 'menu': return 'Mess Menu & Meal Pricing';
       case 'expenses': return 'Mess Daily Expenses';
       case 'accounts': return 'Individual Member Accounts';
       case 'reports': return 'Monthly Financial Reports';
@@ -42,7 +43,7 @@ export default function Header({
             {getTabTitle()}
           </h2>
           <p className="text-xs text-slate-500 hidden sm:block">
-            {settings?.messName || 'Hostel Mess'} &bull; Owner: {settings?.ownerName || 'Manager'}
+            {settings?.messName || 'Rehman Mess'} &bull; Owner: {settings?.ownerName || 'Abdul Rehman'}
           </p>
         </div>
       </div>
@@ -55,7 +56,7 @@ export default function Header({
         </div>
 
         {/* Demo Data Reset Button */}
-        <button
+        {/* <button
           onClick={onResetDemo}
           disabled={isResetting}
           title="Reload initial realistic demo data"
@@ -63,7 +64,7 @@ export default function Header({
         >
           <RotateCcw className={`w-3.5 h-3.5 ${isResetting ? 'animate-spin' : ''}`} />
           <span className="hidden md:inline">Reset Demo</span>
-        </button>
+        </button> */}
 
         {/* Profile Pill */}
         <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200">
@@ -72,7 +73,7 @@ export default function Header({
           </div>
           <div className="hidden lg:block text-left">
             <p className="text-xs font-semibold text-slate-800 leading-none">
-              {settings?.ownerName || 'Rajesh Sharma'}
+              {settings?.ownerName || 'Abdul Rehman'}
             </p>
             <span className="text-[10px] text-slate-500">Mess Owner</span>
           </div>

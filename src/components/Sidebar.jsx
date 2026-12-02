@@ -8,14 +8,16 @@ import {
   FileText, 
   Settings, 
   UtensilsCrossed,
+  LogOut,
   X
 } from 'lucide-react';
 
-export default function Sidebar({ activeTab, setActiveTab, mobileOpen, setMobileOpen, openSettings }) {
+export default function Sidebar({ activeTab, setActiveTab, mobileOpen, setMobileOpen, openSettings, onLogout }) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'members', label: 'Member Management', icon: Users },
     { id: 'attendance', label: 'Daily Attendance', icon: CalendarCheck },
+    { id: 'menu', label: 'Menu & Rates', icon: UtensilsCrossed },
     { id: 'expenses', label: 'Daily Expenses', icon: ShoppingBag },
     { id: 'accounts', label: 'Member Accounts', icon: WalletCards },
     { id: 'reports', label: 'Monthly Reports', icon: FileText },
@@ -49,7 +51,7 @@ export default function Sidebar({ activeTab, setActiveTab, mobileOpen, setMobile
               <UtensilsCrossed className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="font-bold text-base tracking-tight leading-none text-white">Hostel Mess</h1>
+              <h1 className="font-bold text-base tracking-tight leading-none text-white">Rehman Mess</h1>
               <span className="text-xs text-blue-400 font-medium tracking-wide">Manager Portal</span>
             </div>
           </div>
@@ -99,8 +101,21 @@ export default function Sidebar({ activeTab, setActiveTab, mobileOpen, setMobile
             <span>Settings</span>
           </button>
 
+          {onLogout && (
+            <button
+              onClick={() => {
+                if (setMobileOpen) setMobileOpen(false);
+                onLogout();
+              }}
+              className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-rose-300 hover:bg-rose-950/60 hover:text-rose-200 transition-colors cursor-pointer"
+            >
+              <LogOut className="w-5 h-5 text-rose-400" />
+              <span>Logout</span>
+            </button>
+          )}
+
           <div className="px-3 py-2 bg-slate-800/40 rounded-lg">
-            <p className="text-[11px] text-slate-400">Hostel Mess System v1.0</p>
+            <p className="text-[11px] text-slate-400">Rehman Mess System v1.0</p>
             <p className="text-[10px] text-emerald-400 flex items-center gap-1.5 mt-0.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
               System Active & Synced

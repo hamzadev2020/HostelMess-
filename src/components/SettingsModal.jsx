@@ -4,8 +4,8 @@ import { updateSettings } from '../api';
 
 export default function SettingsModal({ settings, isOpen, onClose, onSave }) {
   const [formData, setFormData] = useState({
-    messName: settings?.messName || 'Greenwood Hostel Mess',
-    ownerName: settings?.ownerName || 'Rajesh Sharma',
+    messName: settings?.messName || 'Rehman Mess',
+    ownerName: settings?.ownerName || 'Abdul Rehman',
     contactPhone: settings?.contactPhone || '+91 98765 43210',
     defaultDailyRate: settings?.defaultDailyRate || 200,
     currencySymbol: settings?.currencySymbol || 'Rs. '

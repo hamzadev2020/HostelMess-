@@ -43,7 +43,7 @@ export default function Dashboard({
               Daily Operational Dashboard
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              {settings?.messName || "Greenwood Hostel Mess"}
+              {settings?.messName || "Rehman Mess"}
             </h1>
             <p className="text-sm text-slate-300 mt-1 max-w-xl">
               Track daily meals, monitor member attendance, calculate automated daily absent refunds, and view live kitchen expenditures.
@@ -51,8 +51,14 @@ export default function Dashboard({
           </div>
           <div className="flex items-center gap-3 self-start sm:self-center">
             <button
+              onClick={() => onNavigate('menu')}
+              className="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-3.5 py-2.5 rounded-xl border border-white/10 transition-all cursor-pointer"
+            >
+              <span>Menu & Rates</span>
+            </button>
+            <button
               onClick={() => onNavigate('attendance')}
-              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
             >
               <span>Mark Today's Attendance</span>
               <ArrowRight className="w-4 h-4" />
@@ -282,7 +288,20 @@ export default function Dashboard({
       </div>
 
       {/* Quick Action Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div 
+          onClick={() => onNavigate('menu')}
+          className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-blue-400 hover:shadow-md transition-all cursor-pointer flex items-center justify-between"
+        >
+          <div>
+            <h4 className="font-bold text-slate-800 text-sm">Mess Menu & Pricing</h4>
+            <p className="text-xs text-slate-500 mt-0.5">Edit 7-day dinner dishes & rates</p>
+          </div>
+          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <ArrowRight className="w-4 h-4" />
+          </div>
+        </div>
+
         <div 
           onClick={() => onNavigate('members')}
           className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-blue-400 hover:shadow-md transition-all cursor-pointer flex items-center justify-between"
@@ -291,7 +310,7 @@ export default function Dashboard({
             <h4 className="font-bold text-slate-800 text-sm">Add New Member</h4>
             <p className="text-xs text-slate-500 mt-0.5">Register a student to the mess</p>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
             <ArrowRight className="w-4 h-4" />
           </div>
         </div>
@@ -302,9 +321,9 @@ export default function Dashboard({
         >
           <div>
             <h4 className="font-bold text-slate-800 text-sm">Add Daily Expense</h4>
-            <p className="text-xs text-slate-500 mt-0.5">Record vegetable, milk or grocery purchase</p>
+            <p className="text-xs text-slate-500 mt-0.5">Record grocery or vegetable purchases</p>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
             <ArrowRight className="w-4 h-4" />
           </div>
         </div>
@@ -314,10 +333,10 @@ export default function Dashboard({
           className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-blue-400 hover:shadow-md transition-all cursor-pointer flex items-center justify-between"
         >
           <div>
-            <h4 className="font-bold text-slate-800 text-sm">Print Monthly Statement</h4>
+            <h4 className="font-bold text-slate-800 text-sm">Monthly Reports</h4>
             <p className="text-xs text-slate-500 mt-0.5">Export full member-wise refund sheet</p>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
             <ArrowRight className="w-4 h-4" />
           </div>
         </div>

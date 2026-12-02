@@ -112,7 +112,7 @@ export default function MonthlyReports({ settings, onViewMemberAccount }) {
                   OFFICIAL HOSTEL MESS STATEMENT
                 </span>
                 <h1 className="text-2xl font-black text-slate-900 mt-1">
-                  {settings?.messName || 'Hostel Mess Management'}
+                  {settings?.messName || 'Rehman Mess'}
                 </h1>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Hostel Mess Financial Audit & Refund Ledger &bull; Month: <strong>{monthName}</strong>
@@ -120,7 +120,7 @@ export default function MonthlyReports({ settings, onViewMemberAccount }) {
               </div>
 
               <div className="text-left md:text-right text-xs text-slate-600 space-y-0.5">
-                <p><span className="text-slate-400">Owner:</span> <strong>{settings?.ownerName || 'Rajesh Sharma'}</strong></p>
+                <p><span className="text-slate-400">Owner:</span> <strong>{settings?.ownerName || 'Abdul Rehman'}</strong></p>
                 <p><span className="text-slate-400">Contact:</span> {settings?.contactPhone || '+91 98765 43210'}</p>
                 <p><span className="text-slate-400">Generated:</span> {new Date().toLocaleDateString()}</p>
               </div>
