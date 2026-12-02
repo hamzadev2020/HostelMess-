@@ -1,29 +1,29 @@
 import React, { useState } from 'react';
-import { 
-  Users, 
-  UserPlus, 
-  Search, 
-  Edit2, 
-  Trash2, 
-  Eye, 
-  CheckCircle, 
-  XCircle, 
-  Phone, 
-  DoorClosed, 
-  Calendar, 
-  Coins, 
+import {
+  Users,
+  UserPlus,
+  Search,
+  Edit2,
+  Trash2,
+  Eye,
+  CheckCircle,
+  XCircle,
+  Phone,
+  DoorClosed,
+  Calendar,
+  Coins,
   X,
   Filter,
   Check
 } from 'lucide-react';
 import { createMember, updateMember, deleteMember } from '../api';
 
-export default function MemberManagement({ 
-  members, 
-  loading, 
-  onRefresh, 
-  onViewAccount, 
-  settings 
+export default function MemberManagement({
+  members,
+  loading,
+  onRefresh,
+  onViewAccount,
+  settings
 }) {
   const [search, setSearch] = useState('');
   const [filterStatus, setFilterStatus] = useState('all'); // all, active, inactive
@@ -75,8 +75,13 @@ export default function MemberManagement({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.roomNumber.trim()) {
-      alert("Please provide member name and room number.");
+    // if (!formData.name.trim() || !formData.roomNumber.trim()) {
+    //   alert("Please provide member name and room number.");
+    //   return;
+    // }
+
+    if (!formData.name.trim()) {
+      alert("Please provide member name.");
       return;
     }
 
@@ -122,12 +127,12 @@ export default function MemberManagement({
 
   // Filter members
   const filteredMembers = members.filter(m => {
-    const matchesSearch = 
+    const matchesSearch =
       m.name?.toLowerCase().includes(search.toLowerCase()) ||
       m.roomNumber?.toLowerCase().includes(search.toLowerCase()) ||
       m.phone?.includes(search);
-    
-    const matchesStatus = 
+
+    const matchesStatus =
       filterStatus === 'all' || m.status === filterStatus;
 
     return matchesSearch && matchesStatus;
@@ -174,25 +179,22 @@ export default function MemberManagement({
           <div className="flex bg-slate-100 p-1 rounded-lg">
             <button
               onClick={() => setFilterStatus('all')}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
-                filterStatus === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${filterStatus === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                }`}
             >
               All ({members.length})
             </button>
             <button
               onClick={() => setFilterStatus('active')}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
-                filterStatus === 'active' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${filterStatus === 'active' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                }`}
             >
               Active ({members.filter(m => m.status === 'active').length})
             </button>
             <button
               onClick={() => setFilterStatus('inactive')}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
-                filterStatus === 'inactive' ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${filterStatus === 'inactive' ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                }`}
             >
               Inactive ({members.filter(m => m.status === 'inactive').length})
             </button>
@@ -207,7 +209,7 @@ export default function MemberManagement({
             <thead className="bg-slate-50 text-slate-700 text-xs uppercase font-semibold border-b border-slate-200 tracking-wider">
               <tr>
                 <th className="px-5 py-3.5">Student Member</th>
-                <th className="px-4 py-3.5">Room</th>
+                {/* <th className="px-4 py-3.5">Room</th> */}
                 <th className="px-4 py-3.5">Phone Number</th>
                 <th className="px-4 py-3.5">Daily Charge</th>
                 <th className="px-4 py-3.5">Joining Date</th>
@@ -235,7 +237,7 @@ export default function MemberManagement({
                           {member.name.charAt(0).toUpperCase()}
                         </div>
                         <div>
-                          <div 
+                          <div
                             onClick={() => onViewAccount(member.id)}
                             className="font-bold text-slate-800 hover:text-blue-600 cursor-pointer"
                           >
@@ -251,12 +253,12 @@ export default function MemberManagement({
                     </td>
 
                     {/* Room */}
-                    <td className="px-4 py-4">
+                    {/* <td className="px-4 py-4">
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold text-xs border border-slate-200">
                         <DoorClosed className="w-3.5 h-3.5 text-slate-500" />
                         Room {member.roomNumber}
                       </span>
-                    </td>
+                    </td> */}
 
                     {/* Phone */}
                     <td className="px-4 py-4 text-xs font-medium text-slate-600">
@@ -285,11 +287,10 @@ export default function MemberManagement({
                       <button
                         onClick={() => handleToggleStatus(member)}
                         title="Click to toggle Active/Inactive"
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                          member.status === 'active'
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${member.status === 'active'
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
                             : 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200'
-                        }`}
+                          }`}
                       >
                         <span className={`w-1.5 h-1.5 rounded-full ${member.status === 'active' ? 'bg-emerald-500' : 'bg-slate-400'}`}></span>
                         {member.status === 'active' ? 'Active' : 'Inactive'}
@@ -377,20 +378,9 @@ export default function MemberManagement({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                    Room Number <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. 101"
-                    value={formData.roomNumber}
-                    onChange={(e) => setFormData({ ...formData, roomNumber: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
+              <div className="grid grid-cols-1">
+               
+               
 
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
